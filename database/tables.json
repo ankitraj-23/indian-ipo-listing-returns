@@ -1,0 +1,14 @@
+{
+  "source_files":{"id":"text pk","name":"text required","kind":"text required","period":"text required","url":"text required","sha256":"text required","rows":"integer required","status":"text required"},
+  "companies":{"id":"text pk","name":"text required"},
+  "issues":{"id":"text pk","company_id":"text ref companies.id required","isin":"text","category":"text","industry":"text","state":"text","issue_type":"text required","pricing_method":"text","sale_type":"text","opening_date":"text","closing_date":"text","listing_date":"text","issue_price":"real","issue_size":"real","fresh_issue":"real","ofs":"real","nse_symbol":"text","bse_code":"text","status":"text required","source_row_id":"text"},
+  "source_rows":{"id":"text pk","source_id":"text ref source_files.id required","sheet":"text required","row_number":"integer required","issue_id":"text ref issues.id","payload":"text required","status":"text required"},
+  "organisations":{"id":"text pk","name":"text required","normalised_name":"text required"},
+  "issue_organisations":{"id":"text pk","issue_id":"text ref issues.id required","organisation_id":"text ref organisations.id required","role":"text required","source_row_id":"text ref source_rows.id required"},
+  "financials":{"id":"text pk","issue_id":"text ref issues.id required","period_end":"text","revenue":"real","pat":"real","assets":"real","net_worth":"real","borrowing":"real","ebitda":"real","roe":"real","roce":"real","debt_equity":"real","eps_pre":"real","eps_post":"real","source_row_id":"text ref source_rows.id required"},
+  "subscriptions":{"id":"text pk","issue_id":"text ref issues.id required","total":"real","qib":"real","qib_ex_anchor":"real","anchor":"real","nii":"real","bnii":"real","snii":"real","retail":"real","applications":"integer","source_row_id":"text ref source_rows.id required"},
+  "performance":{"id":"text pk","issue_id":"text ref issues.id required","listing_open":"real","listing_close":"real","listing_high":"real","listing_low":"real","volume":"integer","opening_gain":"real","closing_gain":"real","reported_closing_gain":"real","market_gain":"real","market_as_of":"text","source_row_id":"text ref source_rows.id required"},
+  "quality_items":{"id":"text pk","issue_id":"text ref issues.id","source_row_id":"text ref source_rows.id","severity":"text required","code":"text required","message":"text required"},
+  "manual_mappings":{"id":"text pk","source_row_id":"text ref source_rows.id required","issue_id":"text ref issues.id required","evidence":"text required","reviewer":"text required","reviewed_at":"text required"},
+  "dataset_state":{"id":"text pk","value":"text required"}
+}
