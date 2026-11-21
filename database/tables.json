@@ -10,5 +10,10 @@
   "performance":{"id":"text pk","issue_id":"text ref issues.id required","listing_open":"real","listing_close":"real","listing_high":"real","listing_low":"real","volume":"integer","opening_gain":"real","closing_gain":"real","reported_closing_gain":"real","market_gain":"real","market_as_of":"text","source_row_id":"text ref source_rows.id required"},
   "quality_items":{"id":"text pk","issue_id":"text ref issues.id","source_row_id":"text ref source_rows.id","severity":"text required","code":"text required","message":"text required"},
   "manual_mappings":{"id":"text pk","source_row_id":"text ref source_rows.id required","issue_id":"text ref issues.id required","evidence":"text required","reviewer":"text required","reviewed_at":"text required"},
-  "dataset_state":{"id":"text pk","value":"text required"}
+  "dataset_state":{"id":"text pk","value":"text required"},
+  "input_files":{"id":"text pk","kind":"text required","name":"text required","sha256":"text required","rows":"integer required"},
+  "lockin_events":{"id":"text pk","issue_id":"text ref issues.id required","event":"text required","status":"text required","expiry_date":"text","source":"text required","input_file_id":"text ref input_files.id required","row_number":"integer required"},
+  "daily_prices":{"id":"text pk","issue_id":"text ref issues.id required","exchange":"text required","price_basis":"text required","trade_date":"text required","close":"real required","volume":"integer required","isin":"text","nse_symbol":"text","bse_code":"text","source":"text required","input_file_id":"text ref input_files.id required","row_number":"integer required"},
+  "exchange_sessions":{"id":"text pk","exchange":"text required","session_date":"text required","source":"text required","input_file_id":"text ref input_files.id required","row_number":"integer required"},
+  "session_coverage":{"id":"text pk","exchange":"text required","start_date":"text required","end_date":"text required","source":"text required","input_file_id":"text ref input_files.id required","row_number":"integer required"}
 }

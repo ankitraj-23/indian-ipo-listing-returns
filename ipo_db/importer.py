@@ -17,6 +17,11 @@ SOURCE_ONLY = {
     "IPO_Daily_Subscription_Category_wise", "IPO_Subscription_Detail_Category_wise",
     "Grey_Market_Premium_GMP",
 }
+# Kept across refreshes: reviewed mappings, audit state and supplemental lock-in inputs.
+NOT_FROM_WORKBOOKS = {
+    'manual_mappings', 'dataset_state', 'input_files', 'lockin_events', 'daily_prices',
+    'exchange_sessions', 'session_coverage',
+}
 def uid(*parts): return hashlib.sha256('|'.join(str(p) for p in parts).encode()).hexdigest()[:24]
 def norm(v): return re.sub(r'\s+', ' ', str(v or '').strip()).casefold()
 def present(v): return v is not None and str(v).strip() not in ('','-','NA','N/A')
@@ -192,7 +197,7 @@ def build_dataset(manifest):
             for r in rs:flag('isin_multiple_companies',f'ISIN {isin} occurs on different company identities. Separate events retained; verify with provider.',r['id'],r['source_row_id'])
     for f in tables['source_files'].values():
         if f['status']=='needs_mapping':flag('missing_issue_identifier',f"{f['name']}: no company/IPO identifier available; {f['rows']} preview rows await verified mapping.")
-    dataset={t:list(rs.values()) for t,rs in tables.items() if t not in ('manual_mappings','dataset_state')}
+    dataset={t:list(rs.values()) for t,rs in tables.items() if t not in NOT_FROM_WORKBOOKS}
 
     revision = hashlib.sha256(
         json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

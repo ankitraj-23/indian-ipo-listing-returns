@@ -17,6 +17,18 @@
 | manual_mappings | Persistent reviewed source-row/issue mappings, with evidence, reviewer and timestamp; no mappings have been invented |
 | dataset_state | Import revision and audit metadata |
 
+### Lock-in tables
+
+These are added in schema version 2 and filled only by `python -m ipo_db import-lockin`. The vendor build never writes them. Each row keeps `source`, `input_file_id` and the CSV `row_number`.
+
+| Table | Meaning |
+|---|---|
+| input_files | One imported CSV per manifest ID: kind, file name, SHA-256 and row count |
+| lockin_events | Confirmed anchor lock-in expiry (`anchor_30d` or `anchor_90d`) per issue, or a sourced `not_applicable`. Unknown events have no row. |
+| daily_prices | Per issue, exchange, price basis and trade date: closing price (INR per share) and volume (shares), with the supplied ISIN, NSE symbol and BSE code |
+| exchange_sessions | One row per exchange trading session |
+| session_coverage | Inclusive date ranges where an exchange's session list is complete |
+
 ## Units and interpretation
 
 | Fields | Unit / definition |
@@ -25,6 +37,10 @@
 | issue_size, fresh_issue, ofs, revenue, pat, assets, net_worth, borrowing, ebitda | INR crore |
 | subscription total/qib/nii/retail/anchor etc. | Multiples (×), following vendor category definitions |
 | applications, volume | Counts of applications or shares respectively |
+| listing_day_volume | `performance.volume` as returned by `fetch`/`fetch_ipos`: vendor "Listing Day Volume" in shares, NULL when missing. The exchange it covers is not stated by the vendor. A company's listing exchange does not establish it. |
+| daily_prices.close, daily_prices.volume | INR per share on the stated `price_basis`; shares traded on that exchange and date |
+| close_return_pct | 100 × (first session on/after expiry close ÷ last session before expiry close − 1), same exchange and price basis |
+| volume_change_pct | 100 × (post-session volume ÷ pre-session volume − 1); NULL when pre-session volume is zero |
 | opening_gain | 100 × (listing opening price / issue price − 1) |
 | closing_gain | 100 × (listing closing price / issue price − 1) |
 | reported_closing_gain | Vendor percentage retained separately from calculated gain |
@@ -44,4 +60,6 @@ One IPO with several managers is counted once. Lead-manager counts overlap. `sou
 
 Current issue identity uses ISIN + opening date + issue type. Incomplete records missing ISIN use company name + opening date + type and require provider confirmation. Company identities do not merge merely because an ISIN matches.
 
-Financial observations must not automatically be treated as pre-IPO information. The review queue flags a post-IPO financial period. Listing prices are not assigned to NSE/BSE separately when the source does not establish that attribution. No daily stock-price history, benchmark adjustment, survival-bias correction or complete annual financial series is supplied by this prototype.
+Financial observations must not automatically be treated as pre-IPO information. The review queue flags a post-IPO financial period. Listing prices and listing-day volume are not assigned to NSE/BSE separately when the source does not establish that attribution. The vendor snapshot supplies no daily stock-price history, allotment dates, anchor lock-in expiry dates, benchmark adjustment, survival-bias correction or complete annual financial series.
+
+Lock-in comparisons use only imported confirmed expiries, imported exchange calendars with stated coverage, and imported daily prices. Without those inputs, every event reports `expiry_unknown`. The statuses `not_applicable`, `no_price_data`, `calendar_coverage_missing` and `missing_observation` are defined in the README. A missing observation is reported as missing and never replaced by a later trading day. The comparison is a two-session window. It applies no market or benchmark adjustment.
