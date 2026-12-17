@@ -1,4 +1,4 @@
-# Research data dictionary
+# Data dictionary
 
 ## Core entities
 
@@ -14,7 +14,7 @@
 | source_files | Original filenames, Drive URLs, SHA-256 checksums, source periods, data-row counts and import status |
 | source_rows | Every supplied field in its original row payload, sheet name, Excel row number and verified issue link where available |
 | quality_items | Explicit unresolved source/import findings |
-| manual_mappings | Persistent reviewed source-row/issue mappings, with evidence, reviewer and timestamp; no mappings have been invented |
+| manual_mappings | Persistent reviewed source-row/issue mappings, with evidence, reviewer and timestamp |
 | dataset_state | Import revision and audit metadata |
 
 ### Lock-in tables
@@ -52,7 +52,7 @@ These are added in schema version 2 and filled only by `python -m ipo_db import-
 | market_as_of | Supplied Price As On date for vendor market observations |
 | missing values | NULL, displayed as “—”; never automatically zero |
 
-Percentages are stored in percentage points: a value of 10 means 10%, not 0.10. Numeric predicates exclude missing values. Zero-valued filters are valid. A calendar-year filter uses opening date unless the user selects listing-date basis. The app does not silently reinterpret a calendar year as a financial year.
+Percentages are stored in percentage points: a value of 10 means 10%, not 0.10. Numeric predicates exclude missing values. Zero-valued filters are valid. A calendar-year filter uses opening date unless the user selects listing-date basis. Calendar years run from January to December.
 
 One IPO with several managers is counted once. Lead-manager counts overlap. `source_row_id` identifies the row supporting a structured observation; all other source rows remain inspectable. Additional fields such as promoters, address, allotment details and valuation ratios remain available in source payloads even where they are not primary filters.
 
@@ -62,4 +62,22 @@ Current issue identity uses ISIN + opening date + issue type. Incomplete records
 
 Financial observations must not automatically be treated as pre-IPO information. The review queue flags a post-IPO financial period. Listing prices and listing-day volume are not assigned to NSE/BSE separately when the source does not establish that attribution. The vendor snapshot supplies no daily stock-price history, allotment dates, anchor lock-in expiry dates, benchmark adjustment, survival-bias correction or complete annual financial series.
 
-Lock-in comparisons use only imported confirmed expiries, imported exchange calendars with stated coverage, and imported daily prices. Without those inputs, every event reports `expiry_unknown`. The statuses `not_applicable`, `no_price_data`, `calendar_coverage_missing` and `missing_observation` are defined in the README. A missing observation is reported as missing and never replaced by a later trading day. The comparison is a two-session window. It applies no market or benchmark adjustment.
+Lock-in comparisons use only imported confirmed expiries, imported exchange calendars with stated coverage, and imported daily prices. Without those inputs, every event reports `expiry_unknown`. The statuses `not_applicable`, `no_price_data`, `calendar_coverage_missing` and `missing_observation` are defined in the [database guide](DATABASE_GUIDE.md#lock-in-comparison-optional). A missing observation is reported as missing and never replaced by a later trading day. The comparison is a two-session window. It applies no market or benchmark adjustment.
+
+## Research dataset
+
+`python -m research.dataset` writes `issues.csv`, one row per issue including excluded ones, to a private directory. It contains identifiers and must stay under the ignored `data/` directory. Variable construction and sample definitions are in the [methodology](methodology.md). The columns are:
+
+| Columns | Content |
+|---|---|
+| issue_id, isin, company, *_source | Keys and links to the supporting source rows |
+| status, category, issue_type, industry, pricing_method, sale_type | Vendor classifications |
+| opening_date, closing_date, listing_date, listing_year, period_end, period_age_days | Dates, and days from the accounts to the subscription opening |
+| issue_price, listing_open, listing_close, listing_high, listing_low, volume | Reported prices (INR per share) and shares traded |
+| total, qib, qib_ex_anchor, anchor, nii, retail, with log1p_ versions | Subscription multiples and ln(1 + multiple) |
+| issue_size, fresh_issue, ofs, ofs_share | Offer amounts in INR crore, and the validated offer-for-sale fraction |
+| revenue, pat, assets, net_worth, borrowing, pat_assets, pat_revenue, ln_assets, ln_issue_size | Accounts in INR crore and derived ratios |
+| simple_*, log_* | Returns for `io` (issue to open), `oc` (open to close) and `ic` (issue to close), as decimals |
+| broad, joint, ex_anchor, modern, sme | Sample membership |
+| core, ipo, prices_ok, demand_ok, dates_ok, ohlc_ok, financials_ok, prior_period, ex_anchor_ok, since_2020 | Individual screens |
+| weekend, long_lag, stale, range_conflict, extreme_*, open_90pct, intraday_near_5pct | Diagnostic flags. They do not remove observations. |

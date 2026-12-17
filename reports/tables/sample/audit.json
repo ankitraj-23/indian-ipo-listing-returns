@@ -1,0 +1,69 @@
+{
+  "cohorts": {
+    "broad": 813,
+    "ex_anchor": 602,
+    "joint": 636,
+    "modern": 462,
+    "sme": 638
+  },
+  "counts": {
+    "companies": 2431,
+    "dataset_state": 2,
+    "financials": 2422,
+    "issue_organisations": 7961,
+    "issues": 2431,
+    "manual_mappings": 0,
+    "organisations": 324,
+    "performance": 2421,
+    "quality_items": 28,
+    "source_files": 30,
+    "source_rows": 7737,
+    "subscriptions": 2431
+  },
+  "cross_report_differences": {
+    "BSE Scrip Code": 65,
+    "NSE Symbol": 55
+  },
+  "flags": {
+    "Mainboard": {
+      "bad_volume": 0,
+      "extreme_intraday": 31,
+      "extreme_open": 19,
+      "extreme_pat_assets": 1,
+      "intraday_near_5pct": 74,
+      "long_lag": 2,
+      "nonpositive_price": 1,
+      "open_90pct": 0,
+      "range_conflict": 5,
+      "stale": 5,
+      "weekend": 1
+    },
+    "SME": {
+      "bad_volume": 0,
+      "extreme_intraday": 0,
+      "extreme_open": 59,
+      "extreme_pat_assets": 3,
+      "intraday_near_5pct": 645,
+      "long_lag": 0,
+      "nonpositive_price": 0,
+      "open_90pct": 103,
+      "range_conflict": 10,
+      "stale": 6,
+      "weekend": 2
+    }
+  },
+  "identical_overlaps": {
+    "Issue_Details": 9
+  },
+  "identity_tests": 2417,
+  "max_identity_error": 3.3306690738754696e-16,
+  "revision": "5cb14d4b1355f5dbecb8e6ac9c28671693a8dcb3af9ce4f81cad82eb44bd6025",
+  "schema": 1,
+  "unit_checks": {
+    "Anchor zero supported": 1,
+    "Close comparisons": 2418,
+    "NII zero supported": 2,
+    "Open comparisons": 2417,
+    "QIB zero supported": 11
+  }
+}

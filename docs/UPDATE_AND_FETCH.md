@@ -1,10 +1,12 @@
-# Updating and querying the IPO database
+# Updating the IPO database
+
+For setup and queries, see the [database guide](DATABASE_GUIDE.md).
 
 ## Update a snapshot
 
 1. Keep a copy of the current source folder, manifest and database so you can reproduce past results. Prepare the new manifest with **all** files you want included. For a new period or report, add an entry. For a correction, update the relevant entry to point at its replacement file. Paths are relative to the manifest. Keep the ID stable for a correction to the same logical workbook.
 2. Build to a new file first. Check the issue counts, quality items and a few known queries. Compare against the previous snapshot before sharing. Then use the new file for analysis, or run the explicit refresh below to update a compatible existing database.
-3. Give researchers the new SQLite file and its revision if they only need to run queries. Give them the authorized workbook set and manifest if they also need to build and update their own copy.
+3. For authorised users, the SQLite file and its revision are sufficient for queries. Rebuilding the database also requires the workbooks and manifest.
 
 ```bash
 python -m ipo_db build --manifest data/sources/manifest.json --db data/ipo-next.sqlite3
@@ -24,7 +26,7 @@ Imported lock-in inputs are kept across a refresh. Issue IDs are stable, so they
 
 ## Upgrade a schema-version-1 database
 
-Builds now create schema version 2, which adds the lock-in tables described in the [data dictionary](DATA_DICTIONARY.md#lock-in-tables). A version-1 file, such as the distributed `data/ipo.sqlite3`, still works with `fetch`, `detail` and `stats`. The `lockin` and `import-lockin` commands and `build --replace` need version 2. To create an upgraded copy without the vendor workbooks, run:
+Builds now create schema version 2, which adds the lock-in tables described in the [data dictionary](DATA_DICTIONARY.md#lock-in-tables). An existing version-1 file still works with `fetch`, `detail` and `stats`. The `lockin` and `import-lockin` commands and `build --replace` need version 2. To create an upgraded copy without the vendor workbooks, run:
 
 ```bash
 python -m ipo_db upgrade --db data/ipo.sqlite3 --out data/ipo-v2.sqlite3
@@ -114,32 +116,9 @@ One row per issue, exchange, price basis and trade date.
 - **Retries:** a file already imported under the same manifest ID with the same SHA-256 is reported as `unchanged` and skipped. Re-running an import is therefore safe.
 - **Corrections:** a corrected file under the same ID is rejected unless you add `--replace`, which removes that ID's earlier rows and imports the new ones in the same transaction. To add data, use a new ID that does not overlap existing keys.
 
-## Query with SQL from Python
-
-```python
-from contextlib import closing
-from ipo_db import connect_readonly
-
-with closing(connect_readonly("data/ipo.sqlite3")) as conn:
-    rows = conn.execute(
-        """
-        SELECT c.name AS company, i.issue_size, p.closing_gain
-        FROM issues i
-        JOIN companies c ON c.id = i.company_id
-        LEFT JOIN performance p ON p.issue_id = i.id
-        WHERE i.status = 'core' AND i.issue_size >= ?
-        ORDER BY i.issue_size DESC
-        """,
-        (500,),
-    ).fetchall()
-    print([dict(row) for row in rows[:5]])
-```
-
-Core IPOs are the default for `fetch_ipos()`. Set `include_incomplete=True` to include the rest. The year filter defaults to the opening date. Set `date_basis="listing"` to use the listing date. Issue size is in INR crore, closing gain is in percentage points, and missing values come back as `None` in Python. See the [data dictionary](DATA_DICTIONARY.md) for the joins, units and research limits.
-
 ## Try an update with synthetic data
 
-After following the demo in the README, run these commands from the repo root.
+After following the [demo](DATABASE_GUIDE.md#synthetic-demo), run these commands from the repository root.
 
 ```bash
 python examples/make_demo.py --updated

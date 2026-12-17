@@ -87,7 +87,7 @@ def write_csv(path, headers, rows):
 
 
 def write_lockin_demo(folder):
-    """Write synthetic lock-in inputs covering the comparison cases the README describes.
+    """Write synthetic lock-in inputs covering the comparison cases docs/DATABASE_GUIDE.md describes.
 
     - Demo Solar anchor_30d expires Wednesday 2025-02-12: a normal weekday expiry (NSE and BSE).
     - Demo Solar anchor_90d expires Sunday 2025-04-13 and the next Monday is a demo holiday,

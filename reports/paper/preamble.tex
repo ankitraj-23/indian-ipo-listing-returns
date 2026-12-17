@@ -1,0 +1,56 @@
+% Included by pandoc's default LaTeX template. Built with XeLaTeX by research/report.py.
+\setmainfont{XCharter}[Extension=.otf, UprightFont=*-Roman, ItalicFont=*-Italic, BoldFont=*-Bold, BoldItalicFont=*-BoldItalic]
+\setmathfont{XCharter-Math.otf}
+\setmonofont{LibertinusMono-Regular.otf}[Scale=0.9]
+\newfontfamily\rupeefont{LibertinusSerif-Regular.otf}[Scale=MatchUppercase]
+\usepackage{newunicodechar}
+\newunicodechar{₹}{{\rupeefont ₹}}
+\linespread{1.07}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\usepackage[nobottomtitles*]{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .6ex minus .2ex}{.6ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .5ex minus .2ex}{.4ex plus .2ex}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!60}IPO Subscription and Listing-Day Returns in India}
+\fancyhead[R]{\footnotesize\color{black!60}A. Raj}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\captionsetup[table]{position=above}
+\usepackage{booktabs,tabularx,makecell,placeins}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\makeatletter
+\def\fps@figure{!htbp}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{flushleft}
+    {\LARGE\bfseries\@title\par}\vspace{.8em}
+    {\normalsize\@author\par}\vspace{.15em}
+    {\small\color{black!70}\@date\par}
+  \end{flushleft}}
+\makeatother
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
+\renewenvironment{abstract}{\small\noindent\rule{\linewidth}{.4pt}\par\vspace{.2em}\noindent\textbf{Abstract.}\ }%
+  {\par\vspace{.1em}\noindent\rule{\linewidth}{.4pt}\par\vspace{.6em}}
+% Compact reference list with a hanging indent, in place of pandoc's default spacing.
+\renewenvironment{CSLReferences}[2]%
+  {\small\def\UrlBreaks{\do\/\do\-}\def\UrlBigBreaks{\do\:}\mathchardef\UrlBigBreakPenalty=10000 \begin{list}{}{\setlength{\itemindent}{-1.5em}\setlength{\leftmargin}{1.5em}%
+   \setlength{\parsep}{0pt}\setlength{\itemsep}{.35\baselineskip}}\raggedright}%
+  {\end{list}}

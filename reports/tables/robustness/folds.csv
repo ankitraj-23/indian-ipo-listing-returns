@@ -1,0 +1,15 @@
+sample,year,train,test,status,partial
+primary,2020,174,14,ok,False
+primary,2021,188,62,ok,False
+primary,2022,250,38,ok,False
+primary,2023,288,57,ok,False
+primary,2024,345,89,ok,False
+primary,2025,434,104,ok,False
+primary,2026,538,96,ok,True
+broad,2020,351,14,ok,False
+broad,2021,365,63,ok,False
+broad,2022,428,38,ok,False
+broad,2023,466,57,ok,False
+broad,2024,523,90,ok,False
+broad,2025,613,104,ok,False
+broad,2026,717,96,ok,True

@@ -1,0 +1,10 @@
+{
+  "contrast": "above 25% minus (0,10%]",
+  "draws": 5000,
+  "endpoint": "2026-10-08",
+  "interval": "percentile 2.5 and 97.5",
+  "revision": "5cb14d4b1355f5dbecb8e6ac9c28671693a8dcb3af9ce4f81cad82eb44bd6025",
+  "scheme": "PCG64 multinomial over sorted listing months, shared by groups and both statistics",
+  "seed": 20261217,
+  "smoke": false
+}

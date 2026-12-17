@@ -1,0 +1,11 @@
+check,flagged,financial,other
+net_worth_above_assets,2,2,0
+abs_pat_assets_ge_1,1,1,0
+revenue_assets_gt_10,2,1,1
+negative_borrowing,0,0,0
+negative_net_worth,6,0,6
+nonpositive_pat,56,7,49
+promoter_outside_range,0,0,0
+increased_holding,0,0,0
+invalid_ofs_share,0,0,0
+period_age_gt_365,5,1,4

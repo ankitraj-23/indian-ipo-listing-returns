@@ -1,0 +1,32 @@
+{
+  "bootstrap_seed": 20261217,
+  "financial_core": [
+    "Financial Institution",
+    "General Insurance",
+    "Housing Finance Company",
+    "Life Insurance",
+    "Microfinance Institutions",
+    "Non Banking Financial Company (NBFC)",
+    "Other Bank",
+    "Private Sector Bank",
+    "Public Sector Bank"
+  ],
+  "financial_services": [
+    "Asset Management Company",
+    "Depositories, Clearing Houses and Other Intermediaries",
+    "Exchange and Data Platform",
+    "Financial Products Distributor",
+    "Financial Technology (Fintech)",
+    "Holding Company",
+    "Insurance Distributors",
+    "Investment Company",
+    "Other Capital Market related Services",
+    "Other Financial Services",
+    "Ratings",
+    "Stockbroking & Allied"
+  ],
+  "minimum_annual_n": 10,
+  "replications": 5000,
+  "revision": "5cb14d4b1355f5dbecb8e6ac9c28671693a8dcb3af9ce4f81cad82eb44bd6025",
+  "source_through": "2026-10-21"
+}

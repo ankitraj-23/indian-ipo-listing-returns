@@ -1,0 +1,18 @@
+{
+  "cohorts": {
+    "broad": 813,
+    "joint": 636,
+    "modern_joint": 460,
+    "no_2011": 597,
+    "primary": 634,
+    "primary_ex": 563
+  },
+  "draws": 5000,
+  "interval": "percentile 2.5 and 97.5, small minus large",
+  "months": 127,
+  "ranks": "midranks recomputed per draw, simple percent returns rounded to 12 decimals",
+  "revision": "5cb14d4b1355f5dbecb8e6ac9c28671693a8dcb3af9ce4f81cad82eb44bd6025",
+  "scheme": "PCG64 multinomial, sorted months, shared by all legs, groups and windows",
+  "seed": 20261217,
+  "smoke": false
+}
