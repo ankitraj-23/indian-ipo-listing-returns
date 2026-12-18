@@ -30,7 +30,7 @@ from . import figures
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = Path("reports/paper")
-REPO = "https://github.com/ankitraj-23/ipo-research-offline"
+REPO = "https://github.com/ankitraj-23/indian-ipo-listing-returns"
 TITLE = "IPO Subscription and Listing-Day Returns in India"
 AUTHOR = "Ankit Raj"
 AFFILIATION = "Undergraduate research, Indian Institute of Technology Kanpur"

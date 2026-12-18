@@ -40,8 +40,8 @@ Market sentiment could drive both bids and opening prices. An error in the repor
 Python 3.10 or newer is required. The demo builds a small database from synthetic workbooks and needs no vendor data.
 
 ```bash
-git clone https://github.com/ankitraj-23/ipo-research-offline.git
-cd ipo-research-offline
+git clone https://github.com/ankitraj-23/indian-ipo-listing-returns.git
+cd indian-ipo-listing-returns
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
 python examples/make_demo.py
